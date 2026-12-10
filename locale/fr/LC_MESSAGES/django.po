@@ -1,0 +1,73 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 22:17+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
+"1000000 == 0 ? 1 : 2;\n"
+#: config/settings.py:140
+msgid "العربية"
+msgstr ""
+
+#: config/settings.py:141
+msgid "Français"
+msgstr ""
+
+#: templates/main_app/base.html:28
+msgid "الرئيسية"
+msgstr ""
+
+#: templates/main_app/base.html:40
+msgid "منصة كراء الآلات الفلاحية ومعدات البناء"
+msgstr ""
+
+#: templates/main_app/base.html:41
+msgid "عنابة، الجزائر"
+msgstr ""
+
+#: templates/main_app/home.html:4
+msgid "منصة كراء الآلات"
+msgstr ""
+
+#: templates/main_app/home.html:28
+msgid "اكرِ معداتك أو استأجرها بسهولة"
+msgstr ""
+
+#: templates/main_app/home.html:29
+msgid ""
+"منصة تربط أصحاب الجرارات والحفارات والآلات الفلاحية ومعدات البناء بالزبائن "
+"حسب الموقع الجغرافي في الجزائر."
+msgstr ""
+
+#: templates/main_app/home.html:36
+msgid "جرارات، حصادات، آلات الحرث والبذر والرش وكبس التبن."
+msgstr ""
+
+#: templates/main_app/home.html:41
+msgid "حفارات، جرافات، لودرات، شاحنات تفريغ ورافعات."
+msgstr ""
+
+#: templates/main_app/home.html:46
+msgid "ابدأ الآن"
+msgstr ""
+
+#: templates/main_app/home.html:47
+msgid "تصفح المعدات"
+msgstr ""
+
+#: templates/main_app/home.html:48
+msgid "أضف معداتك"
+msgstr ""

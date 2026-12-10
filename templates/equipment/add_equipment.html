@@ -1,0 +1,40 @@
+{% extends 'main_app/base.html' %}
+{% load i18n %}
+
+{% block title %}أضف معداتك — THARWA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 mt-4">
+            <div class="card-header bg-success text-white text-center py-3 rounded-top">
+                <h4 class="mb-0"><i class="bi bi-plus-circle-dotted"></i> أضف معداتك للكراء</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        {% if field.name != 'latitude' and field.name != 'longitude' %}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    <!-- إحداثيات افتراضية (عنابة) حتى لا تتعطل قاعدة البيانات -->
+                    <input type="hidden" name="latitude" value="36.9000">
+                    <input type="hidden" name="longitude" value="7.7667">
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-orange btn-lg fw-bold">نشر الإعلان الآن <i class="bi bi-megaphone"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

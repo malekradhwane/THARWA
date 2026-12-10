@@ -1,0 +1,80 @@
+{% extends 'main_app/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ equipment.name }} — THARWA{% endblock %}
+
+{% block extra_css %}
+<!-- مكتبة الخريطة -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+    #map { height: 300px; width: 100%; border-radius: 8px; border: 1px solid #ccc; margin-top: 10px; z-index: 1; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="bg-light rounded-4 mb-4 shadow-sm position-relative" style="overflow: hidden; max-height: 400px;">
+            {% if equipment.image %}
+                <img src="{{ equipment.image.url }}" class="w-100" style="object-fit: cover; max-height: 400px;" alt="{{ equipment.name }}">
+            {% else %}
+                <div class="text-center py-5">
+                    {% if equipment.category == 'AGRI' %}<i class="bi bi-tractor display-1 text-success"></i>{% else %}<i class="bi bi-truck display-1 text-warning"></i>{% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                    <h2 class="fw-bold mb-0">{{ equipment.name }}</h2>
+                    <span class="badge {% if equipment.category == 'AGRI' %}bg-success{% else %}bg-warning text-dark{% endif %} fs-6">{{ equipment.get_category_display }}</span>
+                </div>
+                
+                <h4 class="text-success fw-bold mb-3">{{ equipment.price_per_day }} <small class="text-muted fs-6">دج / اليوم</small></h4>
+                <p class="mb-2 fs-5"><i class="bi bi-geo-alt-fill text-danger"></i> {{ equipment.get_wilaya_display }} - {{ equipment.location }}</p>
+                <p class="text-secondary mb-4">{{ equipment.description }}</p>
+
+                <!-- عرض الخريطة إذا كانت الإحداثيات موجودة -->
+                {% if equipment.latitude and equipment.longitude %}
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-2"><i class="bi bi-map text-success"></i> موقع المعدة</h5>
+                        <div id="detail-map"></div>
+                    </div>
+                {% endif %}
+
+                <div class="bg-light p-4 rounded-3 border">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check text-success"></i> احجز هذه المعدة</h5>
+                    <form action="{% url 'bookings:request' equipment.pk %}" method="POST">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">من تاريخ</label>
+                                <input type="date" name="start_date" class="form-control" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-bold">إلى تاريخ</label>
+                                <input type="date" name="end_date" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-tharwa w-100 mt-4 py-2 fw-bold">إرسال طلب الحجز</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if equipment.latitude and equipment.longitude %}
+<script>
+    var lat = {{ equipment.latitude }};
+    var lng = {{ equipment.longitude }};
+    var map = L.map('detail-map').setView([lat, lng], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    L.marker([lat, lng]).addTo(map).bindPopup("{{ equipment.name }}").openPopup();
+</script>
+{% endif %}
+{% endblock %}

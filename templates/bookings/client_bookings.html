@@ -1,0 +1,42 @@
+{% extends 'main_app/base.html' %}
+{% load i18n %}
+
+{% block title %}حجوزاتي — THARWA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold mb-4"><i class="bi bi-journal-check text-success"></i> طلباتي وحجوزاتي</h3>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success shadow-sm">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="d-flex flex-column gap-3">
+            {% for booking in bookings %}
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title fw-bold mb-0">{{ booking.equipment.name }}</h5>
+                            <span class="badge {% if booking.status == 'pending' %}bg-warning text-dark{% elif booking.status == 'confirmed' %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-3">
+                                {{ booking.get_status_display }}
+                            </span>
+                        </div>
+                        <p class="mb-1 text-muted"><i class="bi bi-person-circle"></i> المالك: {{ booking.equipment.owner.username }}</p>
+                        <p class="mb-1 text-muted"><i class="bi bi-calendar-event"></i> من: <strong>{{ booking.start_date|date:"Y-m-d" }}</strong> إلى: <strong>{{ booking.end_date|date:"Y-m-d" }}</strong></p>
+                        <p class="mb-0 fs-5 text-success fw-bold mt-2">المبلغ: {{ booking.total_price }} دج</p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="text-center py-5 bg-white rounded shadow-sm">
+                    <i class="bi bi-calendar-x display-4 text-muted mb-3"></i>
+                    <h5 class="text-muted">لم تقم بأي حجز بعد.</h5>
+                    <a href="{% url 'main_app:home' %}" class="btn btn-tharwa mt-3">تصفح المعدات</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

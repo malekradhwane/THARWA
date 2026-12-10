@@ -1,0 +1,48 @@
+{% extends 'main_app/base.html' %}
+{% load i18n %}
+
+{% block title %}طلبات واردة — THARWA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <h3 class="fw-bold mb-4"><i class="bi bi-inbox text-success"></i> طلبات الحجز الواردة لمعداتك</h3>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} shadow-sm">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="d-flex flex-column gap-3">
+            {% for req in requests %}
+                <div class="card shadow-sm border-0 border-start border-4 {% if req.status == 'pending' %}border-warning{% elif req.status == 'confirmed' %}border-success{% else %}border-danger{% endif %}">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title fw-bold mb-0">{{ req.equipment.name }}</h5>
+                            <span class="badge {% if req.status == 'pending' %}bg-warning text-dark{% elif req.status == 'confirmed' %}bg-success{% else %}bg-danger{% endif %} rounded-pill px-3">
+                                {{ req.get_status_display }}
+                            </span>
+                        </div>
+                        <p class="mb-1 text-muted"><i class="bi bi-person-circle"></i> الزبون: <strong>{{ req.client.username }}</strong></p>
+                        <p class="mb-1 text-muted"><i class="bi bi-calendar-event"></i> من: {{ req.start_date|date:"Y-m-d" }} إلى: {{ req.end_date|date:"Y-m-d" }}</p>
+                        <p class="mb-3 fs-5 text-success fw-bold">المبلغ الإجمالي: {{ req.total_price }} دج</p>
+                        
+                        {% if req.status == 'pending' %}
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'bookings:approve' req.id %}" class="btn btn-success px-4">موافقة <i class="bi bi-check-lg"></i></a>
+                                <a href="{% url 'bookings:reject' req.id %}" class="btn btn-outline-danger px-4">رفض <i class="bi bi-x-lg"></i></a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <div class="text-center py-5 bg-white rounded shadow-sm">
+                    <i class="bi bi-inbox display-4 text-muted mb-3"></i>
+                    <h5 class="text-muted">لا توجد طلبات واردة حالياً.</h5>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
